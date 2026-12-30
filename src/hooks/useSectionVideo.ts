@@ -1,26 +1,35 @@
 import { useEffect, useRef, useState } from "react";
 
-// About and Experience share the same playback rules. Home and Skills manage their own.
 export function useSectionVideo() {
   const [isVideoLoaded, setIsVideoLoaded] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    const section = sectionRef.current;
     const video = videoRef.current;
-    if (!section || !video) return;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        if (video.paused) video.play().catch(error => console.warn("Play error:", error));
-      } else if (!video.paused) {
+    if (!video) return;
+    let visible = false;
+    const sync = () => {
+      if (!visible || document.hidden) {
         video.pause();
+      } else if (video.paused) {
+        video.muted = true;
+        void video.play().catch(() => {});
       }
-    }, { threshold: 0.5, rootMargin: "0px 0px -10% 0px" });
-
-    observer.observe(section);
-    return () => observer.disconnect();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.01;
+      sync();
+    }, { threshold: 0.01, rootMargin: "0px" });
+    observer.observe(video);
+    document.addEventListener("visibilitychange", sync);
+    video.addEventListener("loadeddata", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      video.removeEventListener("loadeddata", sync);
+      video.pause();
+    };
   }, []);
 
   return { sectionRef, videoRef, isVideoLoaded, handleVideoLoad: () => setIsVideoLoaded(true) };

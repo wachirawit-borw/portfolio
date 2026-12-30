@@ -184,7 +184,7 @@
   background: var(--accent);
   box-shadow: 0 0 0 4px #301f15a6;
 }
-.job,.timeline li > p {
+.job,.timeline li > p,.aboutContent .bio {
   border: 1px solid #ffffff30;
   border-radius: 1em;
   background: rgb(13 12 11 / 73%);
@@ -203,4 +203,35 @@
   .timeline li { display: block; padding-left: 1.6em; }
   .job { text-align: left; padding: .85em 1em .4em; border-radius: .85em .85em 0 0; border-bottom: 0; }
   .timeline li > p { padding: .4em 1em .85em; border-top: 0; border-radius: 0 0 .85em .85em; }
+}
+
+/* About: independent content bounds, without changing the video layer. */
+.aboutContent {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 52ch;
+}
+.aboutContent .bio {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+}
+.aboutContent .bio p {
+  font-size: 1em;
+  font-weight: 400;
+  text-align: left;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  word-break: normal;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+.aboutContent .portrait { flex-shrink: 0; }
+@media (max-width: 850px), (max-aspect-ratio: 6/5) {
+  .section { min-height: 100dvh; }
+  .aboutContent {
+    max-width: 36rem;
+  }
+  .aboutContent .bio { margin-top: .85em; padding: .85em 1em; }
+  .aboutContent .bio p { line-height: 1.5; }
 }

@@ -23,7 +23,7 @@ export default function About() {
           preload="metadata"
         />
       </div>
-      <div className={styles.about} style={{ maxWidth: "52ch" }}>
+      <div className={`${styles.about} ${styles.aboutContent}`}>
         <AnimateOnScroll>
           <div className={styles.profile}>
             <Image src={about.photo} alt={about.name} width={120} height={120} className={styles.portrait} />
@@ -35,8 +35,6 @@ export default function About() {
             {about.paragraphs.map(text => (
               <p
                 key={text}
-                className="text-left lg:text-justify"
-                style={{ fontSize: "1em", fontWeight: 400, textWrap: "pretty" }}
               >
                 {text}
               </p>

@@ -74,3 +74,7 @@
   .summary { line-height: 1.4; font-size: .92em; max-width: 46vw; }
   .scroll { display: none; }
 }
+
+@media (max-width: 850px), (max-aspect-ratio: 6/5) {
+  .home { min-height: 100dvh; }
+}

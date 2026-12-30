@@ -40,3 +40,12 @@ html:has(.home-page) {
 .home-page section {
   scroll-snap-align: start;
 }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+/* Allow tall mobile sections to remain readable while retaining snap points. */
+@media (max-width: 850px), (max-aspect-ratio: 6/5) {
+  html:has(.home-page) { scroll-snap-type: y proximity; }
+}
