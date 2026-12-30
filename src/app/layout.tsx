@@ -1,17 +1,16 @@
 import './globals.css'
 import type { ReactNode } from 'react'
 import { Inter } from 'next/font/google'
-import Header from '@/components/Header'
 
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
   title: 'ZURFRK | Wachirawit Borwonsuk',
-  description: 'Personal portfolio of Wachirawit Borwonsuk, a Fullstack Web Developer.',
-  keywords: ['Wachirawit Borwonsuk', 'fullstack developer', 'Next.js', 'React', 'portfolio', 'web development', 'ZURFRK'],
+  description: 'Wachirawit Borwonsuk | AI Evaluation & Content Quality Assurance in Bangkok, Thailand.',
+  keywords: ['Wachirawit Borwonsuk', 'AI evaluation', 'content moderation', 'ad quality review', 'portfolio', 'content quality assurance', 'ZURFRK'],
   openGraph: {
     title: 'ZURFRK | Wachirawit Borwonsuk',
-    description: 'Explore the portfolio of Wachirawit Borwonsuk, showcasing fullstack projects, skills, and professional experience.',
+    description: 'Explore my work in Thai content moderation, ad quality review and AI response evaluation, along with my personal web projects.',
     url: 'https://zurfrk.vercel.app',
     siteName: 'Wachirawit Borwonsuk Portfolio',
     images: [
@@ -36,8 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="!scroll-smooth">
       <body className={inter.className}>
-        <Header />
-        <main>{children}</main>
+        {children}
       </body>
     </html>
   )

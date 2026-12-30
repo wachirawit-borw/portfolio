@@ -19,23 +19,20 @@ export default function Header() {
     ];
 
     useEffect(() => {
-        const handleScroll = () => setIsScrolled(window.scrollY > 10);
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
-    useEffect(() => {
-        const sections = document.querySelectorAll('section[id]');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    setActiveSection(entry.target.id);
-                }
-            });
-        }, { rootMargin: '-30% 0px -70% 0px' });
-
-        sections.forEach(section => observer.observe(section));
-        return () => sections.forEach(section => observer.unobserve(section));
+        const sections = Array.from(document.querySelectorAll<HTMLElement>("section[id]"));
+        const update = () => {
+            setIsScrolled(window.scrollY > 10);
+            const marker = window.innerHeight * 0.3;
+            const current = sections.filter(section => section.getBoundingClientRect().top <= marker).pop();
+            if (current) setActiveSection(current.id);
+        };
+        update();
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        return () => {
+            window.removeEventListener("scroll", update);
+            window.removeEventListener("resize", update);
+        };
     }, []);
 
     const handleSmoothScroll = (e: MouseEvent<HTMLAnchorElement>) => {

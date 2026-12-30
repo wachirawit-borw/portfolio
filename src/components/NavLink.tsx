@@ -1,4 +1,3 @@
-"use client";
 import type { FC, MouseEvent } from "react";
 import clsx from 'clsx';
 

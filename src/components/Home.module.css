@@ -1,0 +1,76 @@
+.home {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: max(5rem, 12svh) 6.2vw;
+  overflow: hidden;
+  background: #131312;
+  color: #faf8f3;
+  font-size: clamp(15px, 1.04vw, 22px);
+  letter-spacing: -.02em;
+}
+.scene { position: absolute; inset: 0 0 0 31%; pointer-events: none; }
+.scene video, .scene img { object-position: 42% center; }
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#131312,#131312e8 10%,#13131285 27%,transparent 52%),
+              linear-gradient(#131312f5, transparent 27%,transparent 69%,#131312da);
+}
+.copy { position: relative; padding-top: 1svh; }
+.name {
+  font-size: clamp(2.5rem,min(6.05vw,11.2svh),10rem);
+  line-height: .99;
+  font-weight: 695;
+  letter-spacing: -.06em;
+  margin: 0 0 2.7svh -.05em;
+}
+.name span,.role { color: #ffab64; }
+.role {
+  font-size: clamp(1.15rem,min(2.02vw,4.15svh),3rem);
+  line-height: 1.25;
+  min-height: 1.25em;
+  letter-spacing: -.038em;
+  font-weight: 530;
+}
+.summary {
+  font-size: 1.09em;
+  line-height: 1.62;
+  color: #d1cfcb;
+  margin-top: 1.85svh;
+  max-width: clamp(19rem, 34vw, 27em);
+  text-wrap: balance;
+}
+.scroll {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  position: absolute;
+  bottom: 4.7svh;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #faf8f3;
+  font-size: .8em;
+  font-weight: 500;
+  text-shadow: 0 1px 4px #131312;
+}
+.scroll:hover { color: #ffab64; }
+@media (max-aspect-ratio: 6/5) {
+  .home { align-items: flex-end; padding: 50svh 6vw 13svh; }
+  .scene { inset: 0 0 auto; height: 60svh; }
+  .scene video,.scene img { object-position: 42% top; }
+  .scene::after { background: linear-gradient(#100f0ef5,transparent 29%,transparent 49%,#131312 99%); }
+  .copy { padding: 0; width: 100%; }
+  .name { font-size: clamp(2.2rem,min(13.6vw,6.8svh),5rem); margin-bottom: 1.8svh; }
+  .role { font-size: clamp(1.1rem,min(5.6vw,2.85svh),2rem); }
+  .summary { font-size: clamp(.9rem,min(4.03vw,1.97svh),1.25rem); max-width: 21em; margin-top: 1.42svh; line-height: 1.53; }
+  .scroll { display: none; }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 6/5) {
+  .home { padding-block: 4rem 1rem; }
+  .summary { line-height: 1.4; font-size: .92em; max-width: 46vw; }
+  .scroll { display: none; }
+}

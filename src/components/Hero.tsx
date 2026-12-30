@@ -1,4 +1,5 @@
 "use client";
+import styles from "./Home.module.css";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { TypeAnimation } from 'react-type-animation';
@@ -21,16 +22,14 @@ export default function Hero() {
     };
 
     return (
-        <section id="home" className="relative min-h-screen w-full flex items-end justify-center pb-20 overflow-hidden">
-            <div className="absolute inset-0 w-full h-full">
-                <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900" />
-                
+        <section id="home" className={styles.home}>
+            <div className={styles.scene} aria-hidden="true">
                 {canPlayVideo ? (
                     <video
-                        autoPlay 
-                        loop 
-                        muted 
-                        playsInline 
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
                         preload="auto"
                         onLoadedData={handleVideoLoad}
                         onError={() => setCanPlayVideo(false)}
@@ -56,48 +55,30 @@ export default function Hero() {
                         sizes="100vw"
                         style={{
                             objectFit: 'cover',
-                            objectPosition: 'center',
+
                         }}
                     />
                 )}
             </div>
 
-            {/* Overlay */}
-            <div className="absolute inset-0 bg-black/60 z-10" />
-            
-            {/* Content Container - กำหนดตำแหน่งที่ชัดเจน */}
-            <div className="relative z-20 container w-full max-w-screen-lg px-4">
+            <div className={styles.copy}>
                 <AnimateOnScroll>
-                    <div className="
-                        max-w-2xl
-                        mx-auto
-                        bg-black/40
-                        backdrop-blur-md
-                        border border-white/10
-                        rounded-2xl
-                        p-8 md:p-10
-                        shadow-2xl shadow-black/30
-                    ">
-                        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-[#84e0ff] to-[#dabaff]">
-                            Hi, It&apos;s Wachirawit
-                        </h1>
-
-                        <div className="text-xl sm:text-2xl font-bold mb-6 h-8 text-gray-200" style={{ textShadow: '1px 1px 4px rgba(0,0,0,0.5)' }}>
-                            <TypeAnimation
-                                sequence={[
-                                    'Full-Stack Developer (AI/ML)', 2000,
-                                    'Frontend with Next.js & Tailwind', 2000,
-                                    'Backend: Node.js | Prisma & PostgreSQL', 2000,
-                                ]}
-                                wrapper="span"
-                                speed={50}
-                                repeat={Infinity}
-                            />
-                        </div>
-                        <p className="text-gray-300 text-base lg:text-lg mb-8">
-                            Fullstack Developer building modern, scalable web applications that deliver seamless user experiences from frontend to backend.
-                        </p>
+                    <h1 className={styles.name}>Wachirawit<br />Borwonsuk</h1>
+                    <div className={styles.role}>
+                        <TypeAnimation
+                            sequence={[
+                                'Content Quality Assurance', 2000,
+                                'AI Response Evaluation', 2000,
+                                'Ad Quality Review', 2000,
+                            ]}
+                            wrapper="span"
+                            speed={50}
+                            repeat={Infinity}
+                        />
                     </div>
+                    <p className={styles.summary}>
+                        Experienced in digital content quality assurance and AI evaluation in Thai and English.
+                    </p>
                 </AnimateOnScroll>
             </div>
         </section>
