@@ -1,4 +1,4 @@
-export type ArchiveProject = {
+export type PortfolioProject = {
   id: string;
   title: string;
   category: string;
@@ -14,12 +14,12 @@ export type ArchiveProject = {
   sourceUrl?: string;
 };
 
-// Add or edit your projects here. The main website does not import this list.
-export const archiveProjects: ArchiveProject[] = [
+// Add another project object here to automatically enable the carousel.
+export const portfolioProjects: PortfolioProject[] = [
   {
     id: "zurfrk-shoes",
     title: "ZURFRK Men’s Shoes",
-    category: "Web projects",
+    category: "Web project",
     year: "2024",
     description: "A mobile-first landing page for a footwear brand.",
     image: {
@@ -28,6 +28,6 @@ export const archiveProjects: ArchiveProject[] = [
       width: 1080,
       height: 510,
     },
-    liveUrl: "https://zurfrk-landing-page.vercel.app/",
+    liveUrl: "https://zurfrk-sneakers.vercel.app/",
   },
 ];

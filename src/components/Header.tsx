@@ -36,12 +36,14 @@ export default function Header() {
     }, []);
 
     const handleSmoothScroll = (e: MouseEvent<HTMLAnchorElement>) => {
-        e.preventDefault();
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         const href = e.currentTarget.getAttribute('href');
         if (!href) return;
         
         const targetElement = document.getElementById(href.substring(1));
         if (targetElement) {
+            e.preventDefault();
+            if (window.location.hash !== href) window.history.pushState(null, '', href);
             targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     };

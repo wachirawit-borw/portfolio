@@ -37,8 +37,8 @@ export const skills = [
 ];
 
 export const projects = {
-  galleryUrl: "/projects",
-  intro: "A growing collection of personal web projects and practical tools alongside experiments in technology.",
+  title: "Selected Projects",
+  intro: "Independent web projects focused on practical problem-solving, responsive design, and usability.",
 };
 
 export const contact = {

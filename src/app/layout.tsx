@@ -10,7 +10,7 @@ export const metadata = {
   keywords: ['Wachirawit Borwonsuk', 'AI evaluation', 'content moderation', 'ad quality review', 'portfolio', 'content quality assurance', 'ZURFRK'],
   openGraph: {
     title: 'ZURFRK | Wachirawit Borwonsuk',
-    description: 'Explore my work in Thai content moderation, ad quality review and AI response evaluation, along with my personal web projects.',
+    description: 'Explore my work in Thai content moderation, ad quality review and AI response evaluation, along with selected web projects.',
     url: 'https://zurfrk.vercel.app',
     siteName: 'Wachirawit Borwonsuk Portfolio',
     images: [
