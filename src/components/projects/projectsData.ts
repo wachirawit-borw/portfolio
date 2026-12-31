@@ -31,7 +31,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "ZURFRK Men’s Shoes",
     category: "Web project",
     year: "2024",
-    description: "A mobile-first landing page for a footwear brand.",
+    description: "A responsive footwear showcase focused on modern design and user experience",
     image: {
       src: "/pictures/zurfrk-shoes.webp",
       alt: "ZURFRK footwear landing page",
@@ -39,5 +39,19 @@ export const portfolioProjects: PortfolioProject[] = [
       height: 510,
     },
     liveUrl: "https://zurfrk-sneakers.vercel.app/",
+  },
+  {
+    id: "zurfrk-toolkit",
+    title: "ZURFRK Toolkit",
+    category: "Web utility",
+    year: "2026",
+    description: "A browser-based toolkit for tracking work performance and decoding redirect URLs",
+    image: {
+      src: "/pictures/zurfrk-toolkit.webp",
+      alt: "ZURFRK Toolkit interface",
+      width: 1080,
+      height: 510,
+    },
+    liveUrl: "https://zurfrk-toolkit.vercel.app/",
   },
 ];
