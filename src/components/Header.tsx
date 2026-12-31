@@ -3,25 +3,26 @@ import { useState, useEffect, type MouseEvent } from "react";
 import useScreenSize from "@/hooks/useScreenSize";
 import HeaderDesktop from "./HeaderDesktop";
 import HeaderMobile from "./HeaderMobile";
+import { projectsSection } from "./projects/projectsData";
+
+const navLinks = [
+  { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
+  { href: "#skills", label: "Skills" },
+  { href: `#${projectsSection.id}`, label: "Projects" },
+  { href: "#contact",    label: "Contact" }
+];
 
 export default function Header() {
     const [activeSection, setActiveSection] = useState('home');
     const [isScrolled, setIsScrolled] = useState(false);
     const { isMobile } = useScreenSize();
 
-    const navLinks = [
-        { href: "#home", label: "Home" },
-        { href: "#about", label: "About" },
-        { href: "#experience", label: "Experience" },
-        { href: "#skills", label: "Skills" },
-        { href: "#projects", label: "Projects" },
-        { href: "#contact",    label: "Contact" }
-    ];
-
     useEffect(() => {
-        const sections = Array.from(document.querySelectorAll<HTMLElement>("section[id]"));
         const update = () => {
             setIsScrolled(window.scrollY > 10);
+            const sections = Array.from(document.querySelectorAll<HTMLElement>(".home-page > section[id]"));
             const marker = window.innerHeight * 0.3;
             const current = sections.filter(section => section.getBoundingClientRect().top <= marker).pop();
             if (current) setActiveSection(current.id);

@@ -45,14 +45,8 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
-/* Allow tall mobile sections to remain readable while retaining snap points. */
-@media (max-width: 850px), (max-aspect-ratio: 6/5) {
+/* Keep tall sections (including future multi-project decks) scrollable on
+   small screens and touch devices. Do not override proximity with mandatory. */
+@media (max-width: 850px), (max-aspect-ratio: 6/5), (hover: none) and (pointer: coarse) {
   html:has(.home-page) { scroll-snap-type: y proximity; }
-}
-
-/* Test mandatory scroll snapping on touch devices only. */
-@media (hover: none) and (pointer: coarse) {
-  html:has(.home-page) {
-    scroll-snap-type: y mandatory;
-  }
 }

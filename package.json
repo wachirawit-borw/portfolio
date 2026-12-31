@@ -6,8 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "analyze": "cross-env ANALYZE=true npm run build"
+    "lint": "eslint .",
+    "analyze": "cross-env ANALYZE=true npm run build",
+    "typecheck": "tsc --noEmit",
+    "check:projects": "node scripts/check-projects.mjs",
+    "check": "npm run check:projects && npm run typecheck && npm run lint",
+    "clean": "node -e \"require('node:fs').rmSync('.next',{recursive:true,force:true})\""
   },
   "dependencies": {
     "@next/bundle-analyzer": "^15.3.5",
@@ -21,7 +25,6 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
-    "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

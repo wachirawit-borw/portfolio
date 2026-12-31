@@ -14,7 +14,17 @@ export type PortfolioProject = {
   sourceUrl?: string;
 };
 
+// The single source of truth for the Projects section.
+export const projectsSection = {
+  id: "projects",
+  title: "Personal Projects",
+  intro: "A collection of personal projects showcasing my technical skills and interest in web development with a focus on responsive design and user experience.",
+  autoDelayMs: 5000,
+  maxVisibleCards: 3,
+} as const;
+
 // Add another project object here to automatically enable the carousel.
+// Each id must be unique; keep preview images under public/pictures/.
 export const portfolioProjects: PortfolioProject[] = [
   {
     id: "zurfrk-shoes",

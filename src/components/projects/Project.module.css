@@ -1,4 +1,4 @@
-/* A static gallery, with the existing warm palette and no background video. */
+/* Stacked project previews; preserve the existing static layout for one project. */
 .section {
   --accent: #ffab64;
   position: relative;
@@ -15,6 +15,9 @@
   overflow: clip;
 }
 
+/* Section-level typography lives here, not in Sections.module.css. */
+.section p { color: #d3d1cd; }
+
 .wrapper {
   position: relative;
   width: 100%;
@@ -30,7 +33,7 @@
   gap: clamp(1.5rem, 4svh, 3rem) clamp(2rem, 4vw, 4rem);
 }
 .copy { grid-area: copy; min-width: 0; }
-.heading { font-size: clamp(2rem, 3.25vw, 3.65rem); font-weight: 680; letter-spacing: -.057em; line-height: 1.05; white-space: nowrap; text-wrap: nowrap; overflow-wrap: normal; }
+.heading { font-size: clamp(2rem, 3.25vw, 3.65rem); font-weight: 680; letter-spacing: -.057em; line-height: 1.05; white-space: nowrap; }
 .projectPanel { grid-area: project; min-width: 0; display: flex; flex-direction: column; gap: clamp(.85rem, 2svh, 1.4rem); }
 .intro { margin-top: .65em; max-width: 72ch; font-size: clamp(.95rem, 1.1vw, 1.15rem); line-height: 1.55; }
 .gallery { min-width: 0; width: 100%; }
@@ -41,31 +44,16 @@
   background: linear-gradient(145deg, #ffffff13, #ffffff04);
   box-shadow: 0 24px 70px #0005, inset 0 1px #ffffff15;
 }
-.track {
-  display: flex;
+.preview {
   width: 100%;
+  aspect-ratio: 1080 / 510;
+  display: grid;
+  place-items: center;
   overflow: hidden;
   border-radius: clamp(7px, .8vw, 13px);
   background: #181514;
 }
-.multiple {
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-}
-.multiple::-webkit-scrollbar { display: none; }
-.slide {
-  flex: 0 0 100%;
-  min-width: 0;
-  aspect-ratio: 1080 / 510;
-  display: grid;
-  place-items: center;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-.slide img {
+.preview img {
   display: block;
   width: 100%;
   height: 100%;
@@ -74,6 +62,36 @@
   user-select: none;
   -webkit-user-drag: none;
 }
+
+/* The grid reserves space for the visible edges of the rear cards.
+   All cards share one cell; changing their depth animates them into place. */
+.deck {
+  --step-x: clamp(27px, 3.2vw, 44px);
+  --step-y: clamp(10px, 1.4vw, 18px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: calc(var(--layers) * var(--step-y));
+  padding-right: calc(var(--layers) * var(--step-x));
+  width: 100%;
+}
+.deckCard {
+  grid-area: 1 / 1;
+  display: block;
+  min-width: 0;
+  width: 100%;
+  background: #30261f;
+  text-align: left;
+  cursor: pointer;
+  transform: translate(calc(var(--depth) * var(--step-x)), calc(-1 * var(--depth) * var(--step-y)));
+  opacity: 1;
+  border-color: #ffffff42;
+  transition: transform 480ms cubic-bezier(.2,.75,.25,1), opacity 320ms ease, border-color 180ms ease;
+}
+.deckCard:not(.frontCard):hover { border-color: var(--accent); }
+.frontCard { cursor: default; background: #332923; }
+.deckCard.hiddenCard { opacity: 0; visibility: hidden; pointer-events: none; }
 .noPreview {
   color: #d3d1cd;
   text-align: center;
@@ -103,6 +121,7 @@
   line-height: 1.12;
   letter-spacing: -.04em;
   text-wrap: pretty;
+  font-weight: 620;
 }
 .description {
   font-size: clamp(.95rem, 1.1vw, 1.13rem);
@@ -133,8 +152,8 @@
 .secondary:hover { color: var(--accent); }
 
 .controls,.navigation,.pagination { display: flex; align-items: center; }
-.controls { justify-content: space-between; gap: .75rem; margin-top: .85rem; }
-.navigation { gap: .55rem; flex-shrink: 0; }
+.controls { justify-content: space-between; flex-wrap: wrap; gap: .4rem .75rem; margin-top: .85rem; }
+.navigation { gap: .45rem; flex-shrink: 0; margin-left: auto; }
 .counter { font-size: .8rem; color: #d3d1cd; font-variant-numeric: tabular-nums; margin-right: .3rem; }
 .navigation button {
   display: grid;
@@ -146,19 +165,18 @@
   border-radius: 50%;
   background: #13131240;
 }
-.navigation button:hover:not(:disabled) { background: #ffab6420; border-color: var(--accent); }
-.navigation button:disabled { color: #ffffff50; border-color: #ffffff26; cursor: default; }
+.navigation button:hover { background: #ffab6420; border-color: var(--accent); }
 .pagination { flex-wrap: wrap; gap: .15rem; }
 .pagination button { display: grid; place-items: center; width: 28px; min-height: 44px; }
 .pagination button span { display: block; background: #ffffff45; width: 9px; height: 9px; border-radius: 999px; }
 .pagination button.activeDot span { background: var(--accent); width: 22px; }
-.track:focus-visible,.navigation button:focus-visible,.pagination button:focus-visible,.primary:focus-visible,.secondary:focus-visible {
+.deckCard:focus-visible,.navigation button:focus-visible,.pagination button:focus-visible,.primary:focus-visible,.secondary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
 @media (max-width: 1050px) and (min-width: 851px) and (min-aspect-ratio: 6/5) {
-  .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 3.5vw; }
+  .layout { column-gap: 3.5vw; }
 }
 @media (max-width: 850px), (max-aspect-ratio: 6/5) {
   .section {
@@ -169,17 +187,14 @@
   .wrapper { max-width: 38rem; }
   .layout {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
     grid-template-areas: "copy" "project";
     gap: clamp(1.2rem, 3.5svh, 2rem);
   }
-  .copy,.details { align-self: auto; }
   .heading { font-size: clamp(1.5rem, 7.4vw, 3.7rem); }
-  .intro { margin-top: .65em; max-width: 38ch; font-size: 1rem; line-height: 1.5; }
-  .details { border-left: 0; padding-left: 0; border-top: 1px solid #ffffff30; padding-top: 1rem; }
+  .intro { max-width: 38ch; font-size: 1rem; line-height: 1.5; }
+  .details { padding-top: 1rem; }
   .details h3 { font-size: clamp(1.55rem, 5.9vw, 2rem); }
   .description { font-size: .95rem; }
-  .primary { min-height: 48px; }
 }
 @media (max-width: 520px) {
   .primary { width: 100%; justify-content: space-between; }
@@ -195,9 +210,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .wrapper { opacity: 1; transform: none; transition: none; }
-  .primary,.secondary { transition: none; }
+  .primary,.secondary,.deckCard { transition: none; }
 }
 
-.section p { color: #d3d1cd; }
-.details h3 { font-weight: 620; }
 @media (max-width: 360px) { .heading { font-size: 7vw; } }

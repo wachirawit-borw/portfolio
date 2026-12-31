@@ -36,11 +36,6 @@ export const skills = [
   { title: "Rental operations", items: ["Rental listings", "Tenant inquiries", "Lease agreements", "Payment verification", "Repair coordination"] },
 ];
 
-export const projects = {
-  title: "Selected Projects",
-  intro: "Independent web projects focused on practical problem-solving, responsive design, and usability.",
-};
-
 export const contact = {
   email: "wachirawit.borw@gmail.com",
   linkedin: "https://linkedin.com/in/zurfrk",
