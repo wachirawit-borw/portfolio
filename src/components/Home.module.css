@@ -28,8 +28,9 @@
   letter-spacing: -.06em;
   margin: 0 0 2.7svh -.05em;
 }
-.name span,.role { color: #ffab64; }
+
 .role {
+  color: #ffab64;
   font-size: clamp(1.15rem,min(2.02vw,4.15svh),3rem);
   line-height: 1.25;
   min-height: 1.25em;
@@ -44,20 +45,6 @@
   max-width: clamp(19rem, 34vw, 27em);
   text-wrap: balance;
 }
-.scroll {
-  display: flex;
-  align-items: center;
-  gap: .55em;
-  position: absolute;
-  bottom: 4.7svh;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #faf8f3;
-  font-size: .8em;
-  font-weight: 500;
-  text-shadow: 0 1px 4px #131312;
-}
-.scroll:hover { color: #ffab64; }
 @media (max-aspect-ratio: 6/5) {
   .home { align-items: flex-end; padding: 50svh 6vw 13svh; }
   .scene { inset: 0 0 auto; height: 60svh; }
@@ -67,12 +54,10 @@
   .name { font-size: clamp(2.2rem,min(13.6vw,6.8svh),5rem); margin-bottom: 1.8svh; }
   .role { font-size: clamp(1.1rem,min(5.6vw,2.85svh),2rem); }
   .summary { font-size: clamp(.9rem,min(4.03vw,1.97svh),1.25rem); max-width: 21em; margin-top: 1.42svh; line-height: 1.53; }
-  .scroll { display: none; }
 }
 @media (max-height: 540px) and (min-aspect-ratio: 6/5) {
   .home { padding-block: 4rem 1rem; }
   .summary { line-height: 1.4; font-size: .92em; max-width: 46vw; }
-  .scroll { display: none; }
 }
 
 @media (max-width: 850px), (max-aspect-ratio: 6/5) {

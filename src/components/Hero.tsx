@@ -3,11 +3,13 @@ import styles from "./Home.module.css";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { TypeAnimation } from 'react-type-animation';
+import { useSectionVideo } from "@/hooks/useSectionVideo";
 import AnimateOnScroll from '@/components/AnimateOnScroll';
 
 export default function Hero() {
     const [canPlayVideo, setCanPlayVideo] = useState(false);
     const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+    const { videoRef } = useSectionVideo(canPlayVideo);
 
     useEffect(() => {
         const vid = document.createElement("video");
@@ -26,12 +28,15 @@ export default function Hero() {
             <div className={styles.scene} aria-hidden="true">
                 {canPlayVideo ? (
                     <video
+                        ref={videoRef}
+                        src="/videos/hero-bg.webm"
                         autoPlay
                         loop
                         muted
                         playsInline
                         preload="auto"
                         onLoadedData={handleVideoLoad}
+                        onPlaying={handleVideoLoad}
                         onError={() => setCanPlayVideo(false)}
                         className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
                             isVideoLoaded ? 'opacity-100' : 'opacity-0'
@@ -42,9 +47,7 @@ export default function Hero() {
                             width: '100%',
                             height: '100%',
                         }}
-                    >
-                        <source src="/videos/hero-bg.webm" type="video/webm" />
-                    </video>
+                    />
                 ) : (
                     <Image
                         src="/pictures/hero-image.webp"

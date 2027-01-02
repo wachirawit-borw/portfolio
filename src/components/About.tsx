@@ -8,10 +8,10 @@ import SectionHeading from "./SectionHeading";
 import { about } from "./portfolioData";
 
 export default function About() {
-  const { sectionRef, videoRef } = useSectionVideo();
+  const { videoRef } = useSectionVideo();
 
   return (
-    <section id="about" ref={sectionRef} className={styles.section}>
+    <section id="about" className={styles.section}>
       <div aria-hidden="true" className={styles.scene}>
         <video
           ref={videoRef}

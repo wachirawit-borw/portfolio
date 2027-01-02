@@ -47,14 +47,14 @@ export default function ProjectsSection() {
   const { id, title, intro, maxVisibleCards } = projectsSection;
   const count = portfolioProjects.length;
   const carousel = useProjectCarousel(count);
-  const { activeIndex, hasMultiple, isRotating, autoPlay, select, step, toggleAutoPlay, panelProps } = carousel;
+  const { sectionRef, started, activeIndex, hasMultiple, isRotating, autoPlay, select, step, toggleAutoPlay, panelProps } = carousel;
   const selectedProject = portfolioProjects[activeIndex];
   const layers = Math.max(0, Math.min(count, maxVisibleCards) - 1);
 
   if (!selectedProject) return null;
 
   return (
-    <section id={id} className={styles.section} aria-label={title}>
+    <section ref={sectionRef} id={id} className={styles.section} aria-label={title}>
       <AnimateOnScroll className={styles.wrapper}>
         <div className={styles.layout}>
           <header className={styles.copy}>
@@ -72,7 +72,7 @@ export default function ProjectsSection() {
             <div className={styles.gallery}>
               {!hasMultiple ? (
                 <div className={styles.frame}>
-                  <ProjectPreview project={selectedProject} />
+                  {started ? <ProjectPreview project={selectedProject} /> : <div className={styles.preview} />}
                 </div>
               ) : (
                 <>
@@ -92,7 +92,7 @@ export default function ProjectsSection() {
                           tabIndex={hidden ? -1 : 0}
                           onClick={() => select(index)}
                         >
-                          {!hidden && <ProjectPreview project={project} />}
+                          {!hidden && (started ? <ProjectPreview project={project} /> : <div className={styles.preview} />)}
                         </button>
                       );
                     })}

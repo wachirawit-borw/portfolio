@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { FocusEvent, KeyboardEvent, PointerEvent } from "react";
+import type { KeyboardEvent } from "react";
 import { useInView } from "react-intersection-observer";
 import { projectsSection } from "./projectsData";
 
@@ -14,35 +14,14 @@ export function useProjectCarousel(count: number) {
   const [index, setIndex] = useState(0);
   const activeIndex = wrapIndex(index, count);
   const [autoPlay, setAutoPlay] = useState(true);
-  const [hovered, setHovered] = useState(false);
-  const [keyboardFocus, setKeyboardFocus] = useState(false);
-  const [pageVisible, setPageVisible] = useState(true);
-  const { ref, inView } = useInView({
-    threshold: 0.35,
-    skip: !hasMultiple,
+  const { ref: sectionRef, inView: started } = useInView({
+    threshold: 0.01,
+    triggerOnce: true,
     fallbackInView: true,
   });
+  const isRotating = started && hasMultiple && autoPlay;
 
-  const isRotating = hasMultiple && autoPlay && inView && pageVisible
-    && !hovered && !keyboardFocus;
-
-  // Respect reduced-motion preferences and avoid rotating in background tabs.
-  useEffect(() => {
-    if (!hasMultiple) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncVisibility = () => setPageVisible(!document.hidden);
-    const syncMotion = () => { if (motion.matches) setAutoPlay(false); };
-    syncVisibility();
-    syncMotion();
-    document.addEventListener("visibilitychange", syncVisibility);
-    motion.addEventListener("change", syncMotion);
-    return () => {
-      document.removeEventListener("visibilitychange", syncVisibility);
-      motion.removeEventListener("change", syncMotion);
-    };
-  }, [hasMultiple]);
-
-  // A single timer resets after a selection or a temporary pause.
+  // Start a fresh delay after changing cards or pressing Play.
   useEffect(() => {
     if (!isRotating) return;
     const timeout = window.setTimeout(
@@ -68,6 +47,8 @@ export function useProjectCarousel(count: number) {
   }
 
   return {
+    sectionRef,
+    started,
     activeIndex,
     autoPlay,
     hasMultiple,
@@ -75,20 +56,6 @@ export function useProjectCarousel(count: number) {
     select,
     step,
     toggleAutoPlay: () => setAutoPlay(playing => !playing),
-    panelProps: {
-      ref,
-      onPointerEnter: (event: PointerEvent<HTMLDivElement>) => {
-        if (event.pointerType === "mouse" || event.pointerType === "pen") setHovered(true);
-      },
-      onPointerLeave: () => setHovered(false),
-      onFocusCapture: (event: FocusEvent<HTMLDivElement>) => {
-        if (event.target.matches(":focus-visible")) setKeyboardFocus(true);
-      },
-      onBlurCapture: (event: FocusEvent<HTMLDivElement>) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false);
-      },
-      onPointerDown: () => setKeyboardFocus(false),
-      onKeyDown: handleKeyDown,
-    },
+    panelProps: { onKeyDown: handleKeyDown },
   };
 }

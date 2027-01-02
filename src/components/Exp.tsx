@@ -7,10 +7,10 @@ import { experience } from "./portfolioData";
 import styles from "./Sections.module.css";
 
 export default function ExperienceSection() {
-  const { sectionRef, videoRef } = useSectionVideo();
+  const { videoRef } = useSectionVideo();
 
   return (
-    <section id="experience" ref={sectionRef} className={`${styles.section} ${styles.experience}`}>
+    <section id="experience" className={`${styles.section} ${styles.experience}`}>
       <video
         aria-hidden="true"
         ref={videoRef}
